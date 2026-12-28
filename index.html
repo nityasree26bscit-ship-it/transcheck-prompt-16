@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transcheck — Notifications &amp; Preferences</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Transcheck</span>
+            <span class="brand-tag">Notifications <span class="unread-dot-label" id="headerUnread">0 unread</span></span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn btn-secondary btn-sm" type="button" id="markAllBtn">Mark All Read</button>
+          <button class="btn btn-primary btn-sm" type="button" id="testAlertBtn">+ Test Reminder</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="heroHeading">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            Alerts &amp; Updates
+          </div>
+          <h1 id="heroHeading">Stay on Top of Every Requirement</h1>
+          <p class="hero-sub">
+            Get timely reminders for incomplete checklist items, read important document preparation updates, and customize how Transcheck notifies you.
+          </p>
+        </div>
+
+        <div class="hero-stats" aria-live="polite">
+          <div class="hstat">
+            <strong id="statUnread">0</strong>
+            <span>Unread</span>
+          </div>
+          <div class="hstat">
+            <strong id="statChecklist">0</strong>
+            <span>Checklist Alerts</span>
+          </div>
+          <div class="hstat">
+            <strong id="statUpdates">0</strong>
+            <span>Prep Updates</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Two-Column Layout -->
+      <div class="main-grid">
+        <!-- Notifications Feed -->
+        <section class="feed-section" aria-labelledby="feedHeading">
+          <div class="feed-head">
+            <div>
+              <h2 id="feedHeading">Notification Center</h2>
+              <p>Reminders and preparation updates for your active application.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" id="restoreBtn">Restore Sample Alerts</button>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter notifications">
+            <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all">
+              All <span class="tab-count" id="countAll">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="unread">
+              Unread <span class="tab-count" id="countUnread">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="checklist">
+              Checklist Reminders <span class="tab-count" id="countChecklist">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="update">
+              Prep Updates <span class="tab-count" id="countUpdate">0</span>
+            </button>
+          </div>
+
+          <div class="notif-list" id="notifList" aria-live="polite"></div>
+        </section>
+
+        <!-- Preferences Sidebar -->
+        <aside class="prefs-card" aria-labelledby="prefsHeading">
+          <div class="prefs-head">
+            <h2 id="prefsHeading">Notification Preferences</h2>
+            <p>Choose which alerts you want to receive and how often.</p>
+          </div>
+
+          <form id="prefsForm" class="prefs-form">
+            <div class="pref-group">
+              <div class="pref-group-title">Alert Types</div>
+
+              <label class="toggle-row">
+                <div>
+                  <strong>Checklist Reminders</strong>
+                  <span>Alerts for incomplete required documents.</span>
+                </div>
+                <input type="checkbox" id="prefChecklist" />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <strong>Document Prep Updates</strong>
+                  <span>Tips on scanning, formatting, and verification.</span>
+                </div>
+                <input type="checkbox" id="prefUpdates" />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <strong>Urgent Deadline Alerts</strong>
+                  <span>High-priority reminders before submission dates.</span>
+                </div>
+                <input type="checkbox" id="prefDeadlines" />
+              </label>
+            </div>
+
+            <div class="pref-group">
+              <div class="pref-group-title">Delivery Channels</div>
+
+              <label class="toggle-row">
+                <div>
+                  <strong>Email Notifications</strong>
+                  <span>Receive summaries in your inbox.</span>
+                </div>
+                <input type="checkbox" id="prefEmail" />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <strong>In-App Toast Pop-ups</strong>
+                  <span>Show quick banner alerts while browsing.</span>
+                </div>
+                <input type="checkbox" id="prefPopups" />
+              </label>
+            </div>
+
+            <div class="pref-group">
+              <label class="select-label" for="prefFrequency">Reminder Frequency</label>
+              <select id="prefFrequency">
+                <option value="instant">Instant (as soon as updated)</option>
+                <option value="daily">Daily Digest (once per day)</option>
+                <option value="weekly">Weekly Summary</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Save Preferences</button>
+            <p class="saved-hint" id="savedHint">Changes are saved automatically in your browser.</p>
+          </form>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
